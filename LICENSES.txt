@@ -217,6 +217,10 @@ Amazon Berkeley Objects, https://amazon-berkeley-objects.s3.amazonaws.com/index.
   Data, images and 3D models: Amazon.com. Dataset and archives: Matthieu Guillaumin, Thomas Dideriksen,
   Kenan Deng, Himanshu Arora, Arnab Dhua, Xi (Brian) Zhang, Tomas Yago-Vicente (Amazon.com),
   Jasmine Collins, Shubham Goel, Jitendra Malik (UC Berkeley).
+Sketchfab, https://sketchfab.com, through Objaverse, https://objaverse.allenai.org
+  Each object is CC BY 4.0 or CC0, by the person whose name stands next to it in the program.
+  The list of objects is from Objaverse 1.0 by the Allen Institute for AI, ODC-By 1.0:
+  https://opendatacommons.org/licenses/by/1-0/
 
 Objects are resized, simplified and converted to YDR. Every saved map that uses them
 gets an object_credits.txt with the name, source and licence of each one.

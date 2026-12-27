@@ -8,9 +8,17 @@ Mimar is a free Windows program for making FiveM maps. It opens the GTA V map it
 
 ## What you can do with it
 
-Pick any place in Los Santos and work on it. Anything on the street can be removed, moved or copied, and any door can be locked, opened for everyone or taken out.
+Open the whole map of the game, fly over it and come down on any street, or load only the place you need. Anything on the street can be removed, moved or copied, and any door can be locked, opened for everyone or taken out.
+
+![Los Santos from above, inside the program](images/whole.webp)
 
 The buildings can be cut too. Put an opening in a wall at the size you want, or take out one piece of the building, such as a sign or a staircase. The collision is cut along with it. Then pick one of the game's 387 interiors and click the opening, and the interior goes in behind it at the right angle and height.
+
+Most doors on the game's buildings are only painted on the wall. Click one and it is cut out and hung again as a real door that looks the same, and players can open and close it. It can swing, slide or go up like a garage, with one leaf or two.
+
+| Closed | Open |
+|---|---|
+| ![A door on a wall, closed](images/swing-off.webp) | ![The same door standing open](images/swing-on.webp) |
 
 ![Cutting a garage opening into the wall of a warehouse](images/cut-app-en.webp)
 
@@ -18,7 +26,11 @@ The buildings can be cut too. Put an opening in a wall at the size you want, or 
 |---|---|
 | ![The warehouse with its steel shutters closed](images/cut-before.webp) | ![The same warehouse with the workshop showing behind the openings](images/cut-after.webp) |
 
-You can place the game's own objects, 266 objects that were made for Mimar (majlis seating, a cafe, a garage, checkpoints), and 6,412 more from open libraries: Poly Haven, Google Scanned Objects and Amazon Berkeley Objects. Search for one, click it, and it is downloaded and converted for you.
+You can place the game's own objects, 266 objects that were made for Mimar (majlis seating, a cafe, a garage, checkpoints), and 19,136 more from open libraries: Sketchfab, Poly Haven, Google Scanned Objects and Amazon Berkeley Objects. There is military gear, restaurants, police, cars, hospitals and furniture. Search for one, click it, and it is downloaded and converted for you.
+
+You can also make an object from a picture of a logo, from words or from a drawing. Make it solid, layered, neon or a board, and put it on a pole, a base or a wall.
+
+![A logo turned into an object, inside the program](images/logo-app-en.webp)
 
 Select an object and `+` signs appear around it. A click puts a copy right beside it, and pulling the sign makes a whole row, or an area while you hold Shift. Objects that are already on the map can be lined up side by side with one button.
 
@@ -27,6 +39,8 @@ Select an object and `+` signs appear around it. A click puts a copy right besid
 Your own models work as well. Drop a GLB, GLTF, FBX, OBJ, DAE, STL, PLY, 3DS, 3MF, WRL, VOX or OFF file on the window, zipped or not, and it becomes a YDR. Blender files have to be exported to GLB first.
 
 If a map you downloaded doesn't load, open its folder and press repair. Mimar sorts the files, writes a new manifest and renames what the server would refuse. It also finds objects that show in an editor and not in the game, and objects without working collision. You can pick your whole maps folder and check everything in it at once. The originals are kept, and one button puts them back.
+
+You can also hand it a few files from different places, for example a `ydr`, its `ytyp` and a `ymap`. Mimar finds out what belongs together, repairs it as one and packs a zip that is ready to send. The files you gave it stay as they are.
 
 Mimar opens `ymap`, `ymap.xml` and Menyoo files too.
 
@@ -42,7 +56,7 @@ The program has no digital signature, so Windows may warn you the first time. Cl
 
 - Mimar only reads the GTA V files. All your changes go into the resource.
 - Removing things inside an interior and locking doors is done by a small script that is saved with the resource, `map_changes.lua`.
-- The licenses of the Google and Amazon objects ask for credit, so the map is saved with a file called `object_credits.txt`. Keep it there if you publish the map.
+- The licenses of most library objects ask for credit, so the map is saved with a file called `object_credits.txt`. Keep it there if you publish the map.
 
 ## About this repository
 
@@ -52,7 +66,7 @@ This page is for the download, the pictures and problem reports. The source code
 
 Tameem Mubarak
 
-<img src="images/logos/tameem.webp" width="20" height="20" alt=""> [My website](https://tameem-mubarak.netlify.app/) &nbsp; <img src="images/logos/linkedin.webp" width="20" height="20" alt=""> [LinkedIn](https://www.linkedin.com/in/tameem-mubarak) &nbsp; <img src="images/logos/github.webp" width="20" height="20" alt=""> [GitHub](https://github.com/iitmt)
+<img src="images/logos/tameem.webp" width="20" height="20" alt=""> [My website](https://tameem-mubarak.netlify.app/) &nbsp; <img src="images/logos/linkedin.webp" width="20" height="20" alt=""> [LinkedIn](https://www.linkedin.com/in/tamim-mubarak) &nbsp; <img src="images/logos/github.webp" width="20" height="20" alt=""> [GitHub](https://github.com/iitmt)
 
 ## Credits
 
