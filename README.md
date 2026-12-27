@@ -28,6 +28,12 @@ Most doors on the game's buildings are only painted on the wall. Click one and i
 
 You can place the game's own objects, 266 objects that were made for Mimar (majlis seating, a cafe, a garage, checkpoints), and 19,136 more from open libraries: Sketchfab, Poly Haven, Google Scanned Objects and Amazon Berkeley Objects. There is military gear, restaurants, police, cars, hospitals and furniture. Search for one, click it, and it is downloaded and converted for you.
 
+Any object can be cut as you like. Draw a line, a rectangle, a circle or your own shape on it, and what you cut out is removed or becomes a piece of its own. Then select several objects and merge them into one. The new object gets a collision that fits it. You can take back single cuts, take it apart again or save it to your own files and use it in other maps.
+
+| Before | After |
+|---|---|
+| ![A closed container on a parking lot](images/shape-before.webp) | ![The same container cut open and merged into a coffee stand](images/shape-after.webp) |
+
 You can also make an object from a picture of a logo, from words or from a drawing. Make it solid, layered, neon or a board, and put it on a pole, a base or a wall.
 
 ![A logo turned into an object, inside the program](images/logo-app-en.webp)
