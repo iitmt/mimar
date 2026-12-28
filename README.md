@@ -26,6 +26,12 @@ Most doors on the game's buildings are only painted on the wall. Click one and i
 |---|---|
 | ![The warehouse with its steel shutters closed](images/cut-before.webp) | ![The same warehouse with the workshop showing behind the openings](images/cut-after.webp) |
 
+For a room of your own, drag on the ground from corner to corner. It can be any size, with doors and windows where you want them, and it is solid on every side.
+
+Press Collision to color everything that stops the player. What nobody can see is red, and a click removes it. Before the map is saved, Mimar also checks the places you changed and tells you where the player could fall under the map.
+
+![A shop whose things were taken out, with the collision they left behind in red](images/solid-en.webp)
+
 You can place the game's own objects, 266 objects that were made for Mimar (majlis seating, a cafe, a garage, checkpoints), and 19,136 more from open libraries: Sketchfab, Poly Haven, Google Scanned Objects and Amazon Berkeley Objects. There is military gear, restaurants, police, cars, hospitals and furniture. Search for one, click it, and it is downloaded and converted for you.
 
 Any object can be cut as you like. Draw a line, a rectangle, a circle or your own shape on it, and what you cut out is removed or becomes a piece of its own. Then select several objects and merge them into one. The new object gets a collision that fits it. You can take back single cuts, take it apart again or save it to your own files and use it in other maps.
@@ -44,7 +50,7 @@ Select an object and `+` signs appear around it. A click puts a copy right besid
 
 Your own models work as well. Drop a GLB, GLTF, FBX, OBJ, DAE, STL, PLY, 3DS, 3MF, WRL, VOX or OFF file on the window, zipped or not, and it becomes a YDR. Blender files have to be exported to GLB first.
 
-If a map you downloaded doesn't load, open its folder and press repair. Mimar sorts the files, writes a new manifest and renames what the server would refuse. It also finds objects that show in an editor and not in the game, and objects without working collision. You can pick your whole maps folder and check everything in it at once. The originals are kept, and one button puts them back.
+If a map you downloaded doesn't load, open its folder and press repair. Mimar sorts the files, writes a new manifest and renames what the server would refuse. It repairs ground that looks blurry because another map changed the files of that area. It also finds objects that show in an editor and not in the game, and objects without working collision. You can pick your whole maps folder and check everything in it at once. The originals are kept, and one button puts them back.
 
 You can also hand it a few files from different places, for example a `ydr`, its `ytyp` and a `ymap`. Mimar finds out what belongs together, repairs it as one and packs a zip that is ready to send. The files you gave it stay as they are.
 
