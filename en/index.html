@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<title>Mimar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free Windows program for making FiveM maps. Cut into the game's buildings, put its interiors behind any door, turn 3D files into YDR and repair broken maps. Made by Tameem Mubarak.">
+<meta name="author" content="Tameem Mubarak">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://iitmt.github.io/mimar/en/">
+<link rel="alternate" hreflang="ar" href="https://iitmt.github.io/mimar/">
+<link rel="alternate" hreflang="en" href="https://iitmt.github.io/mimar/en/">
+<link rel="alternate" hreflang="x-default" href="https://iitmt.github.io/mimar/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iitmt.github.io/mimar/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:title" content="Mimar">
+<meta property="og:description" content="Cut into the game's buildings, put interiors behind the walls, and turn any 3D file into a YDR.">
+<meta property="og:image" content="https://iitmt.github.io/mimar/img/cover-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preload" href="../fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../main.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mimar","alternateName":"معمار","url":"https://iitmt.github.io/mimar/en/","applicationCategory":"DesignApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.6.1","inLanguage":["en","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"author":{"@type":"Person","name":"Tameem Mubarak","url":"https://tameem-mubarak.netlify.app/"}}
+</script>
+</head>
+<body>
+<header class="hud" id="top">
+  <div class="stage">
+    <canvas id="globe" role="img" aria-label="A planet drawn in lines with Mimar's ready templates standing on it"></canvas>
+    <div id="tags"></div>
+  </div>
+
+  <section class="col one">
+    <p class="logo"><svg viewBox="0 0 17 8" width="102" height="48" role="img" aria-label="Mimar, written in Arabic"><path fill="currentColor" fill-rule="evenodd" d="M4 0H5V6H6V3H9V6H11V4H10V1H11V3H12V1H13V4H12V6H14V3H17V7H4ZM2 3H3V8H0V7H2ZM8 4H7V6H8ZM16 4H15V6H16Z"/><path fill="#ffa62b" d="M7 4h1v2H7zM15 4h1v2h-1z"/></svg> <span>MIMAR</span><a class="lang" href="../" hreflang="ar" lang="ar" dir="rtl">عربي</a></p>
+    <h1>Design FiveM maps and edit the game's own map</h1>
+    <p class="lead">Cut a wall in Los Santos and put an interior behind it, or add objects the game doesn't have. Press save and it is ready for your server.</p>
+    <p class="cta">
+      <a class="btn hot" href="https://github.com/iitmt/mimar/releases/latest/download/Mimar-win64.zip">Download for Windows</a>
+      <a class="btn" href="https://github.com/iitmt/mimar"><img src="../img/who/github.webp" alt="" width="44" height="44">GitHub</a>
+    </p>
+    <dl class="nums">
+      <div><dt>Library objects</dt><dd>19,136</dd></div>
+      <div><dt>Built-in objects</dt><dd>266</dd></div>
+      <div><dt>Game interiors</dt><dd>387</dd></div>
+      <div><dt>3D formats</dt><dd>12</dd></div>
+    </dl>
+    <h2 class="rule">Objects by type</h2>
+    <div class="box"><div id="bars"></div></div>
+  </section>
+
+  <section class="col two">
+    <h2 class="rule">Police station doors</h2>
+    <table id="doors">
+      <thead><tr><th>Door</th><th>Position</th><th>State</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h2 class="rule">Every interior in the game</h2>
+    <div class="box">
+      <svg id="dots" role="img" aria-label="387 interiors by floor area and number of objects"></svg>
+      <p class="cap" id="room"></p>
+    </div>
+    <h2 class="rule">What gets saved</h2>
+    <div class="box"><pre class="tree" dir="ltr">my_map/
+  <b>fxmanifest.lua</b>
+  map_changes.lua
+  object_credits.txt
+  stream/
+    ydr/my_chair.ydr
+    ymap/my_map.ymap
+    ytyp/my_map_types.ytyp</pre></div>
+  </section>
+
+  <nav class="foot" aria-label="Sections of the page">
+    <a href="#whole">The map</a>
+    <a href="#doors-demo">Doors</a>
+    <a href="#cut">Cutting</a>
+    <a href="#rooms">Interiors</a>
+    <a href="#solid">Collision</a>
+    <a href="#objects">Objects</a>
+    <a href="#shape">Cut and merge</a>
+    <a href="#make">Logos</a>
+    <a href="#convert">3D to YDR</a>
+    <a href="#fix">Map repair</a>
+    <a href="#dev">Developer</a>
+    <a href="#get">Download</a>
+  </nav>
+</header>
+
+<main>
+<section class="band" id="whole">
+  <div class="head">
+    <h2>The whole map of the game in one view</h2>
+    <p>Everything from the airport to Paleto Bay is open in the editor. Fly over it and come down on any street. What is near you shows in full detail, and you can change it.</p>
+  </div>
+  <figure class="frame"><img src="../img/whole.webp" alt="Los Santos from above, inside the program" width="1744" height="992" loading="lazy"></figure>
+</section>
+
+<section class="band" id="doors-demo">
+  <div class="head">
+    <h2>Click the door to remove it</h2>
+    <p>This is the entrance of Mission Row police station. Both pictures were taken in the program.</p>
+  </div>
+  <figure class="frame demo">
+    <img src="../img/door-on.webp" alt="The entrance of the police station with its door" width="1744" height="992">
+    <img src="../img/door-off.webp" alt="The same entrance without the door" class="off" width="1744" height="992" loading="lazy">
+    <button class="target" type="button" aria-label="Remove the door or put it back"><span dir="ltr">v_ilev_ph_door01</span></button>
+  </figure>
+  <div class="bar">
+    <div class="seg" role="radiogroup" aria-label="State of the door">
+      <button type="button" role="radio" aria-checked="true">Default</button>
+      <button type="button" role="radio" aria-checked="false">Removed</button>
+    </div>
+    <p>In the program you can also lock a door, or open it for everyone, and move anything on the map to another place.</p>
+  </div>
+</section>
+
+<section class="band" id="cut">
+  <div class="head">
+    <h2>If there is no door, cut one</h2>
+    <p>This is a closed warehouse in Strawberry. Its steel shutters were cut out, and one of the game's workshops was placed behind them. Drag the line to compare.</p>
+  </div>
+  <figure class="frame split" id="split" dir="ltr">
+    <img src="../img/cut-after.webp" alt="The warehouse after cutting, with the workshop showing behind the openings" width="1744" height="992" loading="lazy">
+    <img src="../img/cut-before.webp" alt="The warehouse before, with its steel shutters closed" class="was" width="1744" height="992" loading="lazy">
+    <span class="tag now">After</span><span class="tag was">Before</span>
+    <i class="line"></i>
+    <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Drag between the picture before and the picture after">
+  </figure>
+  <div class="bar">
+    <p>Type the size you want for a door, a window or a garage opening, or take out one piece of the building such as a sign, a staircase or a roof. The collision is cut along with it.</p>
+  </div>
+</section>
+
+<section class="band" id="swing">
+  <div class="head">
+    <h2>Painted doors can open now</h2>
+    <p>Most doors on the game's buildings are only a part of the wall. Click one and it is cut out and hung again as a real door that looks the same, and players can open and close it.</p>
+  </div>
+  <figure class="frame demo">
+    <img src="../img/swing-off.webp" alt="The door of a shop, closed" width="1744" height="992" loading="lazy">
+    <img src="../img/swing-on.webp" alt="The same door, open" class="off" width="1744" height="992" loading="lazy">
+  </figure>
+  <div class="bar">
+    <div class="seg" role="radiogroup" aria-label="State of the door">
+      <button type="button" role="radio" aria-checked="true">Closed</button>
+      <button type="button" role="radio" aria-checked="false">Open</button>
+    </div>
+    <p>It can swing, slide to the side or go up like a garage, with one leaf or two, locked or open to everyone. You can also put one of the game's own doors in its place.</p>
+  </div>
+</section>
+
+<section class="band" id="rooms">
+  <div class="head">
+    <h2>The game's interiors fit any door</h2>
+    <p>Pick an interior and click the door of a building from the outside. It goes in at the right angle and height, and then you can remove what you don't need and add your own things.</p>
+  </div>
+  <div class="rooms" id="cards"></div>
+  <div class="bar">
+    <p>For a room of your own, drag on the ground from corner to corner. It can be any size, you choose where the door and the window go, and it is solid on every side.</p>
+  </div>
+</section>
+
+<section class="band" id="solid">
+  <div class="head">
+    <h2>Something blocks the player and you can't see it?</h2>
+    <p>Press Collision, and everything around you that stops the player gets a color. Green can be seen. Red stands in the way and can't. Click the red to remove it. What can be seen stays as it is.</p>
+  </div>
+  <figure class="frame"><img src="../img/solid-en.webp" alt="A shop whose things were taken out, with the collision they left behind in red" width="1744" height="992" loading="lazy"></figure>
+  <div class="bar">
+    <p>Before the map is saved, Mimar checks the places you changed. If the player can fall under the map through a door or an opening, it tells you and takes you there.</p>
+  </div>
+</section>
+
+<section class="band" id="objects">
+  <div class="head">
+    <h2>19,136 objects from outside the game</h2>
+    <p>They come from four open libraries: Sketchfab, Poly Haven, Google and Amazon. There is military gear, restaurants, police, cars, hospitals and furniture. Search for what you need, click it, and it downloads ready to place. These are drawn to scale with sizes in centimeters, and the lines are one meter apart.</p>
+  </div>
+  <ul class="shelf" id="shelf"></ul>
+  <div class="bar">
+    <p>Another 266 objects were made for the program itself: majlis seating, a cafe, a garage, checkpoints, and neon signs that say what you type.</p>
+  </div>
+</section>
+
+<section class="band" id="rows">
+  <div class="head">
+    <h2>Place one and pull out the rest</h2>
+    <p>Select an object and <b>+</b> signs appear around it. A click puts a copy right beside it. Pull the sign and you get a whole row without gaps, or fill an area by holding <kbd>Shift</kbd>.</p>
+  </div>
+  <figure class="frame"><img src="../img/beside-en.webp" alt="One barrier being pulled into a row that closes the street" width="1760" height="1000" loading="lazy"></figure>
+  <div class="bar">
+    <p>Objects that are already on the map can be lined up side by side with one button, and you can type the gap between them in meters.</p>
+  </div>
+</section>
+
+<section class="band" id="shape">
+  <div class="head">
+    <h2>Cut any object, then merge it with others</h2>
+    <p>This is one of the game's containers. The front was cut open, a coffee machine, a pastry display and stools went in, and then all of it was merged into one coffee stand.</p>
+  </div>
+  <figure class="frame demo">
+    <img src="../img/shape-before.webp" alt="A closed container on a parking lot by the beach" width="1744" height="992" loading="lazy">
+    <img src="../img/shape-after.webp" alt="The same container cut open and used as a coffee stand" class="off" width="1744" height="992" loading="lazy">
+  </figure>
+  <div class="bar">
+    <div class="seg" role="radiogroup" aria-label="The container before and after the cut">
+      <button type="button" role="radio" aria-checked="true">Before</button>
+      <button type="button" role="radio" aria-checked="false">After</button>
+    </div>
+    <p>Draw the cut as a line, a rectangle, a circle or by hand. What you cut out is removed or becomes a piece of its own. Then select what belongs together and merge it. The collision follows the new shape, and you can take back any cut or take the object apart again.</p>
+  </div>
+</section>
+
+<section class="band" id="make">
+  <div class="head">
+    <h2>Your logo as a 3D object</h2>
+    <p>Give it a picture of the logo, type some words, or draw by hand. You get an object that you place on the map like any other.</p>
+  </div>
+  <figure class="frame"><img src="../img/logo-app-en.webp" alt="A logo turned into an object, inside the program" width="1760" height="1000" loading="lazy"></figure>
+  <div class="bar">
+    <p>Make it solid, layered, neon or a board, in gold, silver, glass or lit up, and put it on a pole, a base or a wall. You can come back and change it after it is on the map.</p>
+  </div>
+</section>
+
+<section class="band" id="convert">
+  <div class="head">
+    <h2>Any 3D file becomes a YDR</h2>
+    <p>Drop the file on the program and look at the model before you place it. The size, collision and textures are worked out for you, and you can change them by hand.</p>
+  </div>
+  <div class="flow">
+    <ul class="ext" dir="ltr"><li>GLB</li><li>GLTF</li><li>FBX</li><li>OBJ</li><li>DAE</li><li>STL</li><li>PLY</li><li>3DS</li><li>3MF</li><li>WRL</li><li>VOX</li><li>OFF</li><li>ZIP</li></ul>
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="out">
+      <b dir="ltr">.YDR</b>
+      <ul>
+        <li>Textures compressed the way the game wants them</li>
+        <li>Lighter versions for long distances</li>
+        <li>Collision included</li>
+        <li>Correct size in meters</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fix">
+  <div class="head">
+    <h2>Downloaded a map that won't load?</h2>
+    <p>Many maps come with files outside <code>stream</code> or with an old manifest. Open the map's folder and press the button. You keep a copy of the original.</p>
+  </div>
+  <div class="frame mend" id="mend">
+    <pre class="tree before" dir="ltr"><i>My House!!</i>/
+  <i>house</i>/
+    readme.txt
+    <i>Thumbs.db</i>
+    <i>My House</i>/
+      <i>__resource.lua</i>
+      <i>house_wall.ydr</i>
+      <i>Stream</i>/
+        <i>house.ymap.xml</i>
+        <i>house_types.ytyp.xml</i>
+        <i>house_wall (1).ydr</i>
+        <i>house_door - Copy.ydr</i>
+        props/house_lamp.ydr</pre>
+    <pre class="tree after" dir="ltr">my_house/
+  <b>fxmanifest.lua</b>
+  readme.txt
+  stream/
+    ydr/
+      house_door.ydr
+      house_lamp.ydr
+      house_wall.ydr
+    ymap/
+      house.ymap
+    ytyp/
+      house_types.ytyp
+      <b>my_house_types.ytyp</b></pre>
+    <div class="found">
+      <h3 class="before">16 problems</h3>
+      <h3 class="after">16 problems fixed</h3>
+      <ul>
+        <li>The map sits in an extra folder</li>
+        <li>Old <span dir="ltr">__resource.lua</span></li>
+        <li>A file outside the stream folder</li>
+        <li>A duplicate, and a file named Copy</li>
+        <li>XML files the game can't read</li>
+        <li>A model with no definition, so it never shows</li>
+        <li>Objects placed twice in the same spot</li>
+        <li>A folder name the server won't accept</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bar">
+    <button class="btn hot" id="mend-go" type="button">Fix the files</button>
+    <p>This is a real example that went through the program. If something can't be repaired, like a damaged file, it tells you the name so you can download it again.</p>
+  </div>
+  <table class="spec">
+    <caption>It also repairs</caption>
+    <tr><th>Missing in the game</th><td>Objects that show in the editor and not on the server. If one is newer than your server's game build, you get its name</td></tr>
+    <tr><th>No collision</th><td>Objects you walk through get collision in their own shape, also when you made them larger or smaller</td></tr>
+    <tr><th>Blurry ground</th><td>Ground and buildings that look blurry or lie on top of each other, because another map changed the files of that area. They go back to how they were, and maps that change the same file are merged</td></tr>
+    <tr><th>Several files at once</th><td>Give it three files or more from anywhere. It finds what belongs together, repairs it as one and packs a zip you can send right away. Your own files stay as they are</td></tr>
+    <tr><th>A whole maps folder</th><td>All maps in it are checked in one go, and you pick the ones to repair</td></tr>
+    <tr><th>Backup</th><td>Saved before any file is changed. One button puts everything back</td></tr>
+  </table>
+</section>
+
+<section class="band" id="app">
+  <div class="head">
+    <h2>The program</h2>
+    <p>You can use it in English or Arabic. The library is on the left, the map is in the middle, and the details of what you selected are on the right. In the picture a gun shop stands in the street with its roof cut away, so you can arrange it from above.</p>
+  </div>
+  <figure class="frame"><img src="../img/app-en.webp" alt="The Mimar editor with a gun shop open from above" width="1760" height="1000" loading="lazy"></figure>
+</section>
+
+<section class="band get" id="get">
+  <div class="head">
+    <h2>Download</h2>
+    <p>Free for everyone, with no account.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Download and unzip</b><span>Open <code>Mimar.exe</code>. There is nothing to install. The program has no digital signature, so Windows may show a warning the first time. Click More info, then Run anyway.</span></li>
+    <li><b>Make your map</b><span>The game's objects and interiors need GTA V Legacy on your PC. Mimar reads the game's files and never changes them.</span></li>
+    <li><b>Save it to your server</b><span>Press save and choose the <code>resources</code> folder. <code>fxmanifest.lua</code> is written for you. The last step is this line in <code>server.cfg</code>:</span><span class="code"><code dir="ltr">ensure my_map</code><button type="button" id="copy">Copy</button></span></li>
+  </ol>
+  <p class="cta">
+    <a class="btn hot" href="https://github.com/iitmt/mimar/releases/latest/download/Mimar-win64.zip">Download for Windows <small dir="ltr">200 MB</small></a>
+    <a class="btn" href="https://github.com/iitmt/mimar"><img src="../img/who/github.webp" alt="" width="44" height="44">Preview on GitHub</a>
+  </p>
+  <table class="spec">
+    <caption>About this version</caption>
+    <tr><th>Version</th><td>1.6.1, December 31, 2026</td></tr>
+    <tr><th>System</th><td>Windows 10 or 11, 64-bit</td></tr>
+    <tr><th>Language</th><td>English and Arabic. The button next to the logo changes it</td></tr>
+    <tr><th>Game</th><td>GTA V Legacy. Without it you can use everything except the game's map, objects and interiors</td></tr>
+    <tr><th>Internet</th><td>Only needed when you open the online libraries</td></tr>
+    <tr><th>Your projects</th><td>Stay on your PC. Nothing is uploaded</td></tr>
+    <tr><th>GitHub</th><td>A <a href="https://github.com/iitmt/mimar">preview of the program</a> and its <a href="https://github.com/iitmt/mimar/releases">releases</a></td></tr>
+  </table>
+</section>
+
+<section class="band" id="dev">
+  <div class="head">
+    <h2>Developer</h2>
+    <p>Mimar is made by Tameem Mubarak. If you run into a problem or want something added, write to me. If the problem is with one map, send a screenshot and the file name too. You can also <a href="https://github.com/iitmt/mimar/issues">open an issue on GitHub</a>.</p>
+  </div>
+  <dl class="who">
+    <div><dt>Name</dt><dd>Tameem Mubarak <span lang="ar" dir="rtl">تميم مبارك</span></dd></div>
+    <div class="mail"><dt><img src="../img/who/gmail.webp" alt="" width="44" height="44">Email</dt><dd><a href="mailto:tamimtmym44@gmail.com" aria-label="Email, click here">Click here</a></dd></div>
+    <div><dt><img src="../img/who/linkedin.webp" alt="" width="44" height="44">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tamim-mubarak" aria-label="LinkedIn, click here">Click here</a></dd></div>
+    <div><dt><img src="../img/who/github.webp" alt="" width="44" height="44">GitHub</dt><dd><a href="https://github.com/iitmt" aria-label="GitHub, click here">Click here</a></dd></div>
+    <div><dt><img src="../img/who/tameem.webp" alt="" width="44" height="44">My website</dt><dd><a href="https://tameem-mubarak.netlify.app/" aria-label="My website, click here">Click here</a></dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <p>Mimar is an independent project. It is not affiliated with Rockstar Games or Cfx.re, and it contains no game files.</p>
+  <p>Reading and writing the game's files is built on <a href="https://github.com/dexyfex/CodeWalker">CodeWalker</a> by dexyfex. The open objects are from <a href="https://polyhaven.com/models">Poly Haven</a> under CC0, and from <a href="https://app.gazebosim.org/GoogleResearch/fuel/collections/Scanned%20Objects%20by%20Google%20Research">Google Scanned Objects</a> and <a href="https://registry.opendata.aws/amazon-berkeley-objects/">Amazon Berkeley Objects</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The furniture pictures on this page are from them too. The <a href="https://sketchfab.com/">Sketchfab</a> objects come from <a href="https://objaverse.allenai.org/">Objaverse</a> under CC BY 4.0 or CC0. The program shows who made each one, and the names are saved with the map in <code>object_credits.txt</code>.</p>
+  <p>© 2026 Tameem Mubarak</p>
+</footer>
+</body>
+</html>

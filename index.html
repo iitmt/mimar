@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Mimar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="برنامج ويندوز لتصميم مابات FiveM بالعربي والإنجليزي. اقص مباني اللعبة، ركب داخلياتها على أي باب، حول ملفات 3D إلى YDR، وأصلح المابات الخربانة. من تطوير تميم مبارك.">
+<meta name="author" content="تميم مبارك">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://iitmt.github.io/mimar/">
+<link rel="alternate" hreflang="ar" href="https://iitmt.github.io/mimar/">
+<link rel="alternate" hreflang="en" href="https://iitmt.github.io/mimar/en/">
+<link rel="alternate" hreflang="x-default" href="https://iitmt.github.io/mimar/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iitmt.github.io/mimar/">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Mimar">
+<meta property="og:description" content="اقص مباني اللعبة وركب وراها داخليات، وحول أي ملف 3D إلى YDR.">
+<meta property="og:image" content="https://iitmt.github.io/mimar/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mimar","alternateName":"معمار","url":"https://iitmt.github.io/mimar/","applicationCategory":"DesignApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.6.1","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"author":{"@type":"Person","name":"Tameem Mubarak","url":"https://tameem-mubarak.netlify.app/"}}
+</script>
+</head>
+<body>
+<header class="hud" id="top">
+  <div class="stage">
+    <canvas id="globe" role="img" aria-label="كوكب مرسوم بخطوط وعليه قوالب معمار الجاهزة"></canvas>
+    <div id="tags"></div>
+  </div>
+
+  <section class="col one">
+    <p class="logo"><svg viewBox="0 0 17 8" width="102" height="48" role="img" aria-label="معمار"><path fill="currentColor" fill-rule="evenodd" d="M4 0H5V6H6V3H9V6H11V4H10V1H11V3H12V1H13V4H12V6H14V3H17V7H4ZM2 3H3V8H0V7H2ZM8 4H7V6H8ZM16 4H15V6H16Z"/><path fill="#ffa62b" d="M7 4h1v2H7zM15 4h1v2h-1z"/></svg> <span lang="en" dir="ltr">MIMAR</span><a class="lang" href="en/" hreflang="en" lang="en" dir="ltr">English</a></p>
+    <h1>صمم مابات FiveM وعدل خريطة اللعبة نفسها</h1>
+    <p class="lead">اقص جدار من لوس سانتوس وركب وراه داخلية، وحط أوبجكتات مو موجودة في اللعبة. تضغط حفظ وتختار المكان، ويطلع لك ريسورس جاهز للسيرفر.</p>
+    <p class="cta">
+      <a class="btn hot" href="https://github.com/iitmt/mimar/releases/latest/download/Mimar-win64.zip">تحميل لويندوز</a>
+      <a class="btn" href="https://github.com/iitmt/mimar"><img src="img/who/github.webp" alt="" width="44" height="44">GitHub</a>
+    </p>
+    <dl class="nums">
+      <div><dt>أوبجكت من المكتبات</dt><dd>19,136</dd></div>
+      <div><dt>أوبجكت خاص بالبرنامج</dt><dd>266</dd></div>
+      <div><dt>داخلية من اللعبة</dt><dd>387</dd></div>
+      <div><dt>صيغة 3D تتحول</dt><dd>12</dd></div>
+    </dl>
+    <h2 class="rule">الأوبجكتات حسب النوع</h2>
+    <div class="box"><div id="bars"></div></div>
+  </section>
+
+  <section class="col two">
+    <h2 class="rule">أبواب مركز الشرطة</h2>
+    <table id="doors">
+      <thead><tr><th>الباب</th><th>المكان</th><th>الحالة</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h2 class="rule">كل داخليات اللعبة</h2>
+    <div class="box">
+      <svg id="dots" role="img" aria-label="387 داخلية مرتبة حسب المساحة وعدد الأغراض"></svg>
+      <p class="cap" id="room"></p>
+    </div>
+    <h2 class="rule">اللي ينحفظ</h2>
+    <div class="box"><pre class="tree" dir="ltr">my_map/
+  <b>fxmanifest.lua</b>
+  map_changes.lua
+  object_credits.txt
+  stream/
+    ydr/my_chair.ydr
+    ymap/my_map.ymap
+    ytyp/my_map_types.ytyp</pre></div>
+  </section>
+
+  <nav class="foot" aria-label="أقسام الصفحة">
+    <a href="#whole">الخريطة</a>
+    <a href="#doors-demo">الأبواب</a>
+    <a href="#cut">القص</a>
+    <a href="#rooms">الداخليات</a>
+    <a href="#solid">الكولجن</a>
+    <a href="#objects">الأوبجكتات</a>
+    <a href="#shape">قص وتوحيد</a>
+    <a href="#make">الشعارات</a>
+    <a href="#convert">تحويل 3D</a>
+    <a href="#fix">إصلاح المابات</a>
+    <a href="#dev">المطور</a>
+    <a href="#get">التحميل</a>
+  </nav>
+</header>
+
+<main>
+<section class="band" id="whole">
+  <div class="head">
+    <h2>خريطة اللعبة كاملة قدامك</h2>
+    <p>من مطار لوس سانتوس إلى باليتو، كلها مفتوحة في المحرر. تطير فوقها وتنزل على أي شارع، والقريب منك يطلع بكل تفاصيله وتقدر تعدل فيه.</p>
+  </div>
+  <figure class="frame"><img src="img/whole.webp" alt="لوس سانتوس من فوق داخل البرنامج" width="1744" height="992" loading="lazy"></figure>
+</section>
+
+<section class="band" id="doors-demo">
+  <div class="head">
+    <h2>اضغط الباب وينشال</h2>
+    <p>هذا مدخل مركز شرطة ميشن رو، والصورتين من داخل البرنامج. اضغط الباب وشوف.</p>
+  </div>
+  <figure class="frame demo">
+    <img src="img/door-on.webp" alt="مدخل مركز الشرطة والباب موجود" width="1744" height="992">
+    <img src="img/door-off.webp" alt="نفس المدخل بدون الباب" class="off" width="1744" height="992" loading="lazy">
+    <button class="target" type="button" aria-label="شيل الباب أو رجعه"><span dir="ltr">v_ilev_ph_door01</span></button>
+  </figure>
+  <div class="bar">
+    <div class="seg" role="radiogroup" aria-label="حالة الباب">
+      <button type="button" role="radio" aria-checked="true">عادي</button>
+      <button type="button" role="radio" aria-checked="false">منشال</button>
+    </div>
+    <p>في البرنامج تقدر بعد تقفل الباب أو تفتحه للكل، وتحرك أي غرض في الخريطة من مكانه.</p>
+  </div>
+</section>
+
+<section class="band" id="cut">
+  <div class="head">
+    <h2>وإذا ما فيه باب، افتح واحد</h2>
+    <p>مستودع مقفول في سترابيري. انقصت أبواب الحديد وتركبت وراها ورشة من داخليات اللعبة. اسحب الخط وشوف الفرق.</p>
+  </div>
+  <figure class="frame split" id="split" dir="ltr">
+    <img src="img/cut-after.webp" alt="المستودع بعد القص، وتبان الورشة من ورا الأبواب" width="1744" height="992" loading="lazy">
+    <img src="img/cut-before.webp" alt="المستودع قبل، وأبوابه الحديد مقفولة" class="was" width="1744" height="992" loading="lazy">
+    <span class="tag now">بعد</span><span class="tag was">قبل</span>
+    <i class="line"></i>
+    <input type="range" min="0" max="100" step="0.1" value="50" aria-label="اسحب بين صورة قبل وصورة بعد">
+  </figure>
+  <div class="bar">
+    <p>تقص باب أو شباك أو كراج بالمقاس اللي تكتبه، أو تشيل قطعة وحدة مثل لوحة أو درج أو سقف. والكولجن ينقص معها.</p>
+  </div>
+</section>
+
+<section class="band" id="swing">
+  <div class="head">
+    <h2>والباب المرسوم يصير يفتح</h2>
+    <p>أغلب أبواب المباني في اللعبة مجرد جزء من الجدار. اضغط على واحد منها، وينقص من مكانه ويرجع باب حقيقي بنفس شكله، يفتح ويسكر قدام اللاعبين.</p>
+  </div>
+  <figure class="frame demo">
+    <img src="img/swing-off.webp" alt="باب محل وهو مسكر" width="1744" height="992" loading="lazy">
+    <img src="img/swing-on.webp" alt="نفس الباب وهو مفتوح" class="off" width="1744" height="992" loading="lazy">
+  </figure>
+  <div class="bar">
+    <div class="seg" role="radiogroup" aria-label="حالة الباب">
+      <button type="button" role="radio" aria-checked="true">مسكر</button>
+      <button type="button" role="radio" aria-checked="false">مفتوح</button>
+    </div>
+    <p>تختار يدف أو ينسحب على الجنب أو يرتفع مثل الكراج، درفة أو درفتين، ومقفول أو مفتوح للكل. وإذا ما عجبك شكله بدله بباب من أبواب اللعبة.</p>
+  </div>
+</section>
+
+<section class="band" id="rooms">
+  <div class="head">
+    <h2>داخليات اللعبة تركب على أي باب</h2>
+    <p>اختر الداخلية واضغط باب المبنى من برا، وتركب عليه بالزاوية والارتفاع الصح. وبعدها شيل منها اللي ما تبيه وأضف أغراضك.</p>
+  </div>
+  <div class="rooms" id="cards"></div>
+  <div class="bar">
+    <p>وإذا تبي غرفة من عندك، اسحب على الأرض من زاوية لزاوية. تطلع غرفة بأي مقاس، وتختار وين الباب والشباك، وكولجنها مقفل من كل جهة.</p>
+  </div>
+</section>
+
+<section class="band" id="solid">
+  <div class="head">
+    <h2>شي يبلك اللاعب وما ينشاف؟</h2>
+    <p>اضغط الكولجن ويتلون كل شي يوقف اللاعب حولك. الأخضر له شكل، والأحمر واقف في الطريق وما ينشاف. اضغط على الأحمر وينشال، واللي له شكل ما ينلمس.</p>
+  </div>
+  <figure class="frame"><img src="img/solid.webp" alt="محل انشالت أغراضه، والكولجن اللي بقى وراها ملون بالأحمر" width="1744" height="992" loading="lazy"></figure>
+  <div class="bar">
+    <p>وقبل ما ينحفظ الماب يشيك البرنامج على الأماكن اللي غيرتها. إذا فيه باب أو فتحة يطيح منها اللاعب تحت الماب، يعلمك ويوديك لها.</p>
+  </div>
+</section>
+
+<section class="band" id="objects">
+  <div class="head">
+    <h2>19,136 أوبجكت مو من اللعبة</h2>
+    <p>من أربع مكتبات مفتوحة: Sketchfab وPoly Haven وGoogle وAmazon. فيها عسكري ومطاعم وشرطة وسيارات ومستشفى وأثاث. تكتب اللي تبيه بالعربي وتضغط عليه وينزل جاهز. هذي بمقاسها الحقيقي بالسنتيمتر، وبين كل خطين متر.</p>
+  </div>
+  <ul class="shelf" id="shelf"></ul>
+  <div class="bar">
+    <p>ومعها 266 أوبجكت مرسومة للبرنامج نفسه: مجلس، كافيه، كراج، نقاط تفتيش، ولوحات نيون تكتب عليها اللي تبيه.</p>
+  </div>
+</section>
+
+<section class="band" id="rows">
+  <div class="head">
+    <h2>حط واحد واسحب الباقي</h2>
+    <p>حدد أي أوبجكت وتطلع حوله علامات <b>+</b>. الضغطة تحط نسخة لاصقة فيه، والسحبة تسوي صف كامل بدون فراغات. وإذا سحبت مع <kbd dir="ltr">Shift</kbd> تعبت المساحة كلها.</p>
+  </div>
+  <figure class="frame"><img src="img/beside.webp" alt="حاجز واحد انسحب وصار صف يقفل الشارع" width="1760" height="1000" loading="lazy"></figure>
+  <div class="bar">
+    <p>وعندك أوبجكتات متفرقة؟ حددها كلها واضغط رصها جنب بعض. والفراغ اللي بينها تكتبه بالمتر.</p>
+  </div>
+</section>
+
+<section class="band" id="shape">
+  <div class="head">
+    <h2>اقص أي أوبجكت ووحده مع غيره</h2>
+    <p>هذي حاوية من أوبجكتات اللعبة. انقصت من قدام، وانحطت فيها مكينة قهوة وثلاجة حلا وكراسي، وبعدها توحدت كلها وصارت كشك واحد.</p>
+  </div>
+  <figure class="frame demo">
+    <img src="img/shape-before.webp" alt="حاوية مقفولة في مواقف الشاطئ" width="1744" height="992" loading="lazy">
+    <img src="img/shape-after.webp" alt="نفس الحاوية بعد القص وهي كشك قهوة" class="off" width="1744" height="992" loading="lazy">
+  </figure>
+  <div class="bar">
+    <div class="seg" role="radiogroup" aria-label="الحاوية قبل القص وبعده">
+      <button type="button" role="radio" aria-checked="true">قبل</button>
+      <button type="button" role="radio" aria-checked="false">بعد</button>
+    </div>
+    <p>ترسم القص بخط أو مربع أو دائرة أو بيدك، واللي تقصه ينشال أو ينفصل قطعة لحالها. وبعدها حدد اللي تبيه ووحده في أوبجكت واحد. الكولجن يطلع على الشكل الجديد، وتقدر ترجع أي قصة أو تفك التوحيد متى ما بغيت.</p>
+  </div>
+</section>
+
+<section class="band" id="make">
+  <div class="head">
+    <h2>شعارك يصير أوبجكت 3D</h2>
+    <p>أعطه صورة الشعار، أو اكتب كلام، أو ارسم بيدك. يطلع لك مجسم تحطه في الماب مثل أي أوبجكت.</p>
+  </div>
+  <figure class="frame"><img src="img/logo-app.webp" alt="شعار تحول لمجسم داخل البرنامج" width="1760" height="1000" loading="lazy"></figure>
+  <div class="bar">
+    <p>تخليه مصمت أو طبقات أو نيون أو لوحة، وتختار ذهبي أو فضي أو مضيء أو زجاج، وتركبه على عمود أو قاعدة أو جدار. وتقدر ترجع له وتغيره بعد ما تحطه.</p>
+  </div>
+</section>
+
+<section class="band" id="convert">
+  <div class="head">
+    <h2>أي ملف 3D يصير YDR</h2>
+    <p>اسحب الملف على البرنامج، وتشوف الموديل قبل ما تحطه. المقاس والكولجن والصور تتجهز لحالها، وإذا ودك تغير شي تغيره بيدك.</p>
+  </div>
+  <div class="flow">
+    <ul class="ext" dir="ltr"><li>GLB</li><li>GLTF</li><li>FBX</li><li>OBJ</li><li>DAE</li><li>STL</li><li>PLY</li><li>3DS</li><li>3MF</li><li>WRL</li><li>VOX</li><li>OFF</li><li>ZIP</li></ul>
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="out">
+      <b dir="ltr">.YDR</b>
+      <ul>
+        <li>صور مضغوطة بصيغة اللعبة</li>
+        <li>نسخ أخف للمسافات البعيدة</li>
+        <li>كولجن جاهز</li>
+        <li>مقاس صحيح بالمتر</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fix">
+  <div class="head">
+    <h2>ماب نزلته وما يشتغل؟</h2>
+    <p>كثير مابات تجي ملفاتها برا <code>stream</code> أو بمانيفست قديم. افتح مجلد الماب واضغط الزر، والأصل تبقى نسخته عندك.</p>
+  </div>
+  <div class="frame mend" id="mend">
+    <pre class="tree before" dir="ltr"><i>My House!!</i>/
+  <i>house</i>/
+    readme.txt
+    <i>Thumbs.db</i>
+    <i>My House</i>/
+      <i>__resource.lua</i>
+      <i>house_wall.ydr</i>
+      <i>Stream</i>/
+        <i>house.ymap.xml</i>
+        <i>house_types.ytyp.xml</i>
+        <i>house_wall (1).ydr</i>
+        <i>house_door - Copy.ydr</i>
+        props/house_lamp.ydr</pre>
+    <pre class="tree after" dir="ltr">my_house/
+  <b>fxmanifest.lua</b>
+  readme.txt
+  stream/
+    ydr/
+      house_door.ydr
+      house_lamp.ydr
+      house_wall.ydr
+    ymap/
+      house.ymap
+    ytyp/
+      house_types.ytyp
+      <b>my_house_types.ytyp</b></pre>
+    <div class="found">
+      <h3 class="before">فيه 16 مشكلة</h3>
+      <h3 class="after">انصلحت 16 مشكلة</h3>
+      <ul>
+        <li>الماب داخل مجلد زايد</li>
+        <li><span dir="ltr">__resource.lua</span> قديم</li>
+        <li>ملف برا مجلد stream</li>
+        <li>ملف مكرر، وملف اسمه فيه Copy</li>
+        <li>ملفات XML ما تقراها اللعبة</li>
+        <li>موديل بدون تعريف وما يظهر</li>
+        <li>أوبجكتات فوق بعض مرتين</li>
+        <li>اسم مجلد ما يقبله السيرفر</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bar">
+    <button class="btn hot" id="mend-go" type="button">إصلاح الملفات</button>
+    <p>هذا مثال حقيقي مر على البرنامج. واللي ما ينصلح لحاله، مثل ملف خربان، يعطيك اسمه عشان تحمله من جديد.</p>
+  </div>
+  <table class="spec">
+    <caption>ويصلح بعد</caption>
+    <tr><th>ما يظهر في اللعبة</th><td>الأوبجكت اللي تشوفه في المحرر وما تلقاه في السيرفر. وإذا كان من تحديث أحدث من نسخة سيرفرك يعلمك باسمه</td></tr>
+    <tr><th>بدون كولجن</th><td>اللي تمشي من خلاله يصير له كولجن على شكله، حتى لو كنت مكبره أو مصغره</td></tr>
+    <tr><th>الأرض مغبشة</th><td>الأرض والمباني اللي تطلع مغبشة أو فوق بعضها، لأن ماب ثاني غير ملفات المنطقة. ترجع مثل ما كانت، والمابات اللي تغير نفس الملف تندمج مع بعض</td></tr>
+    <tr><th>كذا ملف مع بعض</th><td>تعطيه ثلاث ملفات أو أكثر من أي مكان، ويعرف وش يرتبط بوش ويصلحها مع بعض. ويطلع لك ملف مضغوط ترسله على طول، وملفاتك ما تتغير</td></tr>
+    <tr><th>مجلد المابات كامل</th><td>يفحص كل المابات اللي فيه مرة وحدة، وتختار أي وحدة تنصلح</td></tr>
+    <tr><th>النسخة الاحتياطية</th><td>تنحفظ قبل ما يتغير أي ملف، وترجع كل شي بزر واحد</td></tr>
+  </table>
+</section>
+
+<section class="band" id="app">
+  <div class="head">
+    <h2>شكل البرنامج</h2>
+    <p>المكتبة يمين والخريطة بالنص، وتفاصيل اللي حددته يسار. في الصورة محل أسلحة مركب في الشارع، وسقفه مقصوص عشان ترتبه من فوق.</p>
+  </div>
+  <figure class="frame"><img src="img/app.webp" alt="محرر معمار وفيه محل أسلحة مفتوح من فوق" width="1760" height="1000" loading="lazy"></figure>
+</section>
+
+<section class="band get" id="get">
+  <div class="head">
+    <h2>التحميل</h2>
+    <p>مجاني ومفتوح للكل، بدون حساب ولا تسجيل.</p>
+  </div>
+  <ol class="steps">
+    <li><b>حمل الملف وفك الضغط</b><span>افتح <code>Mimar.exe</code>، ما يحتاج تثبيت. البرنامج بدون توقيع رقمي، فممكن ويندوز يطلع لك تنبيه أول مرة. اضغط معلومات إضافية وبعدها تشغيل على أي حال.</span></li>
+    <li><b>صمم مابك</b><span>أوبجكتات اللعبة وداخلياتها تحتاج GTA V Legacy على جهازك. البرنامج يقرا ملفاتها بس، ما يغير فيها شي.</span></li>
+    <li><b>احفظه في سيرفرك</b><span>اضغط حفظ واختر مجلد <code>resources</code>. ملف <code>fxmanifest.lua</code> ينكتب لحاله، ويبقى هذا السطر في <code>server.cfg</code>:</span><span class="code"><code dir="ltr">ensure my_map</code><button type="button" id="copy">نسخ</button></span></li>
+  </ol>
+  <p class="cta">
+    <a class="btn hot" href="https://github.com/iitmt/mimar/releases/latest/download/Mimar-win64.zip">تحميل لويندوز <small dir="ltr">200 MB</small></a>
+    <a class="btn" href="https://github.com/iitmt/mimar"><img src="img/who/github.webp" alt="" width="44" height="44">الاستعراض على GitHub</a>
+  </p>
+  <table class="spec">
+    <caption>بيانات النسخة</caption>
+    <tr><th>الإصدار</th><td><span dir="ltr">1.6.1</span>، بتاريخ 31 ديسمبر 2026</td></tr>
+    <tr><th>الجهاز</th><td>ويندوز 10 أو 11 بنظام 64 بت</td></tr>
+    <tr><th>اللغة</th><td>عربي وإنجليزي، وتغيرها من الزر اللي جنب الشعار</td></tr>
+    <tr><th>اللعبة</th><td>GTA V Legacy، وبدونها يشتغل كل شي إلا خريطة اللعبة وأوبجكتاتها وداخلياتها</td></tr>
+    <tr><th>الإنترنت</th><td>يحتاجه بس إذا فتحت المكتبات المفتوحة</td></tr>
+    <tr><th>مشاريعك</th><td>محفوظة في جهازك، وما ينرسل منها شي</td></tr>
+    <tr><th>GitHub</th><td>فيه <a href="https://github.com/iitmt/mimar">استعراض البرنامج</a> و<a href="https://github.com/iitmt/mimar/releases">الإصدارات</a></td></tr>
+  </table>
+</section>
+
+<section class="band" id="dev">
+  <div class="head">
+    <h2>المطور</h2>
+    <p>معمار من تطوير تميم مبارك. إذا واجهتك مشكلة أو تبي إضافة راسلني، وإذا المشكلة في ماب معين أرسل معها صورة واسم الملف. وتقدر بعد <a href="https://github.com/iitmt/mimar/issues">تفتح بلاغ في GitHub</a>.</p>
+  </div>
+  <dl class="who">
+    <div><dt>الاسم</dt><dd>تميم مبارك <span lang="en" dir="ltr">Tameem Mubarak</span></dd></div>
+    <div class="mail"><dt><img src="img/who/gmail.webp" alt="" width="44" height="44">الإيميل</dt><dd><a href="mailto:tamimtmym44@gmail.com" aria-label="الإيميل، اضغط هنا">اضغط هنا</a></dd></div>
+    <div><dt><img src="img/who/linkedin.webp" alt="" width="44" height="44">لينكدإن</dt><dd><a href="https://www.linkedin.com/in/tamim-mubarak/" aria-label="لينكدإن، اضغط هنا">اضغط هنا</a></dd></div>
+    <div><dt><img src="img/who/github.webp" alt="" width="44" height="44">GitHub</dt><dd><a href="https://github.com/iitmt" aria-label="GitHub، اضغط هنا">اضغط هنا</a></dd></div>
+    <div><dt><img src="img/who/tameem.webp" alt="" width="44" height="44">موقعي الشخصي</dt><dd><a href="https://tameem-mubarak.netlify.app/" aria-label="موقعي الشخصي، اضغط هنا">اضغط هنا</a></dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <p>معمار مشروع مستقل، مو تابع لـ Rockstar Games ولا Cfx.re، وما فيه أي ملف من ملفات اللعبة.</p>
+  <p>قراءة ملفات اللعبة مبنية على <a href="https://github.com/dexyfex/CodeWalker">CodeWalker</a> من dexyfex. الأوبجكتات المفتوحة من <a href="https://polyhaven.com/models">Poly Haven</a> برخصة CC0، ومن <a href="https://app.gazebosim.org/GoogleResearch/fuel/collections/Scanned%20Objects%20by%20Google%20Research">Google Scanned Objects</a> و<a href="https://registry.opendata.aws/amazon-berkeley-objects/">Amazon Berkeley Objects</a> برخصة <a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY 4.0</a>، ومنها صور الأثاث في هذي الصفحة. وأوبجكتات <a href="https://sketchfab.com/">Sketchfab</a> من مجموعة <a href="https://objaverse.allenai.org/">Objaverse</a> برخصة CC BY 4.0 أو CC0، واسم صاحب كل واحد مكتوب عليه في البرنامج وفي ملف <code>object_credits.txt</code> مع الماب.</p>
+  <p>© 2026 تميم مبارك</p>
+</footer>
+</body>
+</html>
