@@ -4,7 +4,7 @@
 
 Mimar is a free Windows program for making FiveM maps. It opens the GTA V map itself so you can change it, and it saves a resource, `fxmanifest.lua` included, that your server can start. You can use it in English or Arabic.
 
-[Website](https://mimar-fivem.netlify.app/en/) · [Download for Windows](https://github.com/iitmt/mimar/releases/latest/download/Mimar-win64.zip) · [Releases](https://github.com/iitmt/mimar/releases) · [Report a problem](https://github.com/iitmt/mimar/issues)
+[Website](https://iitmt.github.io/mimar/en/) · [Download for Windows](https://github.com/iitmt/mimar/releases/latest/download/Mimar-win64.zip) · [Releases](https://github.com/iitmt/mimar/releases) · [Report a problem](https://github.com/iitmt/mimar/issues)
 
 ## What you can do with it
 
