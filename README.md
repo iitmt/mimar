@@ -28,11 +28,17 @@ Most doors on the game's buildings are only painted on the wall. Click one and i
 
 For a room of your own, drag on the ground from corner to corner. It can be any size, with doors and windows where you want them, and it is solid on every side.
 
+To build on a spot that is already taken, draw a box around it. What stands inside is removed, buildings that reach out of the box are cut at its edge, and the ground stays. Then draw a hangar or a yard there at the size you need. A yard can be a parking lot, a helipad or the apron of an airfield, and the doors of the hangar slide open for players who press E. You can turn almost any other object into a sliding gate the same way, and paint the buildings of the game in your own colors.
+
+| Closed | Open |
+|---|---|
+| ![A hangar on a desert airfield, closed](images/hangar-off.webp) | ![The same hangar with its doors open](images/hangar-on.webp) |
+
 Press Collision to color everything that stops the player. What nobody can see is red, and a click removes it. Before the map is saved, Mimar also checks the places you changed and tells you where the player could fall under the map.
 
 ![A shop whose things were taken out, with the collision they left behind in red](images/solid-en.webp)
 
-You can place the game's own objects, 266 objects that were made for Mimar (majlis seating, a cafe, a garage, checkpoints), and 19,136 more from open libraries: Sketchfab, Poly Haven, Google Scanned Objects and Amazon Berkeley Objects. There is military gear, restaurants, police, cars, hospitals and furniture. Search for one, click it, and it is downloaded and converted for you.
+You can place the game's own objects, 268 objects that were made for Mimar (majlis seating, a cafe, a garage, checkpoints), and 19,136 more from open libraries: Sketchfab, Poly Haven, Google Scanned Objects and Amazon Berkeley Objects. There is military gear, restaurants, police, cars, hospitals and furniture. Search for one, click it, and it is downloaded and converted for you.
 
 Any object can be cut as you like. Draw a line, a rectangle, a circle or your own shape on it, and what you cut out is removed or becomes a piece of its own. Then select several objects and merge them into one. The new object gets a collision that fits it. You can take back single cuts, take it apart again or save it to your own files and use it in other maps.
 
@@ -40,7 +46,7 @@ Any object can be cut as you like. Draw a line, a rectangle, a circle or your ow
 |---|---|
 | ![A closed container on a parking lot](images/shape-before.webp) | ![The same container cut open and merged into a coffee stand](images/shape-after.webp) |
 
-You can also make an object from a picture of a logo, from words or from a drawing. Make it solid, layered, neon or a board, and put it on a pole, a base or a wall.
+You can also make an object from a picture of a logo, from words or from a drawing. Make it solid, layered, neon, a board or a round emblem, and put it on a pole, a base or a wall.
 
 ![A logo turned into an object, inside the program](images/logo-app-en.webp)
 
